@@ -13,7 +13,7 @@ Struktur file wajib:
 
 ## Tasks
 
-- [ ] 1. Buat struktur HTML lengkap (`index.html`)
+- [x] 1. Buat struktur HTML lengkap (`index.html`)
   - Buat file `index.html` di root dengan struktur: `<header>` (judul + tombol theme toggle), `<main>` berisi section balance (`#balance-section`, `#balance-display`), section form (`#form-section`: input item name, input amount, select category, input threshold, tombol "Add Transaction", paragraf `#error-message`), section sort (`#sort-section`: select `#sort-control` dengan 4 opsi), section list (`#list-section`: ul `#transaction-list`, paragraf `#empty-message`), section chart (`#chart-section`: canvas `#pie-chart`, paragraf `#chart-empty-message`)
   - Sertakan CDN Chart.js (`https://cdn.jsdelivr.net/npm/chart.js@4`) sebelum tag `<script src="js/script.js">`
   - Sertakan `<link>` ke `css/style.css` di `<head>`

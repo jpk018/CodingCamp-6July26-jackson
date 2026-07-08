@@ -1,0 +1,417 @@
+/* ===== CSS Variables ===== */
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --bg-card: #ffffff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #555555;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --highlight-bg: #fff0f0;
+    --highlight-border: #ef4444;
+    --border: #e2e2e2;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+html.dark {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-card: #0f1729;
+    --text-primary: #eaeaea;
+    --text-secondary: #a0a0a0;
+    --border: #2e2e4e;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --highlight-bg: #2d1515;
+}
+
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color 200ms, color 200ms;
+}
+
+/* ===== Header ===== */
+header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px var(--shadow);
+    transition: background-color 200ms, border-color 200ms;
+}
+
+header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+#theme-toggle {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 200ms;
+}
+
+#theme-toggle:hover {
+    background-color: var(--accent-hover);
+}
+
+/* ===== Main Layout ===== */
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    main {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ===== Card Component ===== */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: background-color 200ms, border-color 200ms;
+}
+
+.card h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* ===== Balance Card ===== */
+.balance-card {
+    text-align: center;
+    padding: 2rem;
+}
+
+.balance-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.balance-display {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* ===== Form Styles ===== */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: border-color 200ms, background-color 200ms;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.form-group input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 200ms;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+/* ===== Error Message ===== */
+.error-message {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background-color: var(--highlight-bg);
+    border: 1px solid var(--danger);
+    border-radius: 6px;
+    color: var(--danger);
+    font-size: 0.875rem;
+}
+
+/* ===== Transaction List ===== */
+#transaction-list {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    background-color: var(--bg-secondary);
+    transition: background-color 200ms, border-color 200ms, opacity 200ms;
+}
+
+.transaction-item--highlight {
+    border-color: var(--highlight-border);
+    background-color: var(--highlight-bg);
+}
+
+.transaction-item--highlight .transaction-item__amount {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.transaction-item__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.transaction-item__name {
+    font-weight: 600;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+.transaction-item__details {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.transaction-item__amount {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.transaction-item__category {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.category-food {
+    background-color: rgba(79, 70, 229, 0.15);
+    color: #4f46e5;
+}
+
+html.dark .category-food {
+    background-color: rgba(79, 70, 229, 0.3);
+}
+
+.category-transport {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+}
+
+html.dark .category-transport {
+    background-color: rgba(16, 185, 129, 0.3);
+}
+
+.category-fun {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}
+
+html.dark .category-fun {
+    background-color: rgba(245, 158, 11, 0.3);
+}
+
+.transaction-item__delete {
+    background-color: var(--danger);
+    color: white;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 200ms;
+}
+
+.transaction-item__delete:hover {
+    background-color: var(--danger-hover);
+}
+
+/* ===== Empty State ===== */
+.empty-message {
+    text-align: center;
+    color: var(--text-secondary);
+    font-style: italic;
+    padding: 2rem;
+}
+
+/* ===== Chart Section ===== */
+.chart-card {
+    min-height: 400px;
+}
+
+.chart-wrapper {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+#pie-chart {
+    max-height: 350px;
+}
+
+/* ===== Utility Classes ===== */
+.hidden {
+    display: none !important;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 767px) {
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    main {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .balance-display {
+        font-size: 2.5rem;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    #transaction-list {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 320px) {
+    header h1 {
+        font-size: 1.25rem;
+    }
+
+    .balance-display {
+        font-size: 2rem;
+    }
+
+    .transaction-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .transaction-item__delete {
+        width: 100%;
+    }
+}
+
+/* ===== Scrollbar Styling ===== */
+#transaction-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+#transaction-list::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 4px;
+}
+
+#transaction-list::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+#transaction-list::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
