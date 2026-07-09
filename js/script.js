@@ -50,13 +50,12 @@ function loadTransactions() {
         if (!data) return [];
         const parsed = JSON.parse(data);
         if (!Array.isArray(parsed)) {
-            showError('Data transaksi tidak valid, memulai dengan daftar kosong.');
+            console.error('Invalid transaction data, starting with empty list.');
             return [];
         }
         return parsed;
     } catch (e) {
         console.error('Failed to load transactions:', e);
-        showError('Data sebelumnya tidak dapat dimuat, memulai dengan daftar kosong.');
         return [];
     }
 }
@@ -86,6 +85,33 @@ function loadThreshold() {
     } catch (e) {
         console.error('Failed to load threshold:', e);
         return 50;
+    }
+}
+
+/**
+ * Save sort mode to localStorage
+ */
+function saveSortMode(mode) {
+    if (!isLocalStorageAvailable()) return;
+    try {
+        localStorage.setItem('sortMode', mode);
+    } catch (e) {
+        console.error('Failed to save sort mode:', e);
+    }
+}
+
+/**
+ * Load sort mode from localStorage
+ */
+function loadSortMode() {
+    if (!isLocalStorageAvailable()) return 'default';
+    try {
+        const value = localStorage.getItem('sortMode');
+        const validModes = ['default', 'high-to-low', 'low-to-high', 'category-az'];
+        return validModes.includes(value) ? value : 'default';
+    } catch (e) {
+        console.error('Failed to load sort mode:', e);
+        return 'default';
     }
 }
 
@@ -292,6 +318,7 @@ function deleteTransaction(id) {
  */
 function changeSortMode(mode) {
     currentSort = mode;
+    saveSortMode(mode);
     renderAll();
 }
 
@@ -631,9 +658,11 @@ function init() {
     
     transactions = loadTransactions();
     threshold = loadThreshold();
+    currentSort = loadSortMode();
     
-    // Update threshold input value
+    // Update form controls with loaded values
     document.getElementById('threshold-value').value = threshold;
+    document.getElementById('sort-control').value = currentSort;
     
     // Initial render
     renderAll();

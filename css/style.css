@@ -25,7 +25,8 @@ html.dark {
     --text-secondary: #a0a0a0;
     --border: #2e2e4e;
     --shadow: rgba(0, 0, 0, 0.3);
-    --highlight-bg: #2d1515;
+    --highlight-bg: #3d1a1a;
+    --highlight-border: #ef4444;
 }
 
 /* ===== Reset & Base ===== */

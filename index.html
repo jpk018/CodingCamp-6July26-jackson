@@ -8,9 +8,13 @@
     <script>
         // Prevent flash of wrong theme - apply theme before render
         (function() {
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark') {
-                document.documentElement.classList.add('dark');
+            try {
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {
+                console.warn('Could not access localStorage for theme');
             }
         })();
     </script>
